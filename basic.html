@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}Zentro Crafts{% endblock %}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#FFF7ED;
+color:#1f2937;
+}
+
+.navbar{
+background:#FDEBD2;
+border-bottom:1px solid #e6dccd;
+padding:12px 20px;
+}
+
+.auth-btn{
+background:#F59E0B;
+color:black !important;
+padding:6px 14px;
+border-radius:8px;
+font-weight:600;
+}
+
+.auth-btn:hover{
+background:#e58d05;
+}
+
+.footer{
+background:#343a40;
+color:#f8f9fa;
+padding:12px 0;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-light">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="/">Zentro Crafts</a>
+
+<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ml-auto">
+
+{% if user.is_authenticated %}
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="{% url 'profile' %}">Profile</a>
+</li>
+
+<li class="nav-item">
+<form method="Post" action="{% url 'logout' %}">
+{% csrf_token %}
+<button type="submit" class="nav-link" style="border:none;background:none">
+Logout
+</button>
+</form>
+</li>
+
+{% else %}
+
+<li class="nav-item">
+<a class="nav-link auth-btn" href="{% url 'login' %}">Login</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link auth-btn" href="{% url 'register' %}">Sign Up</a>
+</li>
+
+{% endif %}
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- PAGE CONTENT -->
+{% block content %}
+{% endblock %}
+
+<!-- FOOTER -->
+
+<footer class="footer mt-5">
+<div class="container text-center">
+
+<p>A trustable community hub for exchanging skills.</p>
+<p>© Team Flare</p>
+
+</div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+</body>
+</html>

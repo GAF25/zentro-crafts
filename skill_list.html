@@ -1,0 +1,297 @@
+{% extends "users/basic.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<!-- Toggle Row -->
+
+<div class="toggle-bar text-center mb-4">
+
+    <span class="toggle-text">
+        💵 Pay with Cash
+    </span>
+
+<label class="toggle-switch">
+<input type="checkbox">
+<span class="slider"></span>
+</label>
+
+    <span class="toggle-text">
+        🔁 Exchange Skills
+    </span>
+
+</div>
+
+
+<!-- Search Bar -->
+
+<div class="row mb-4 justify-content-center">
+    <div class="col-md-8">
+
+        <form method="GET">
+
+            <div class="search-wrapper">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                type="text"
+                name="search"
+                placeholder="Search skills near you..."
+                value="{{ request.GET.search }}">
+
+                <button class="filter-btn">
+                    <i class="bi bi-sliders"></i> Filters
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<p class="text-muted mb-4">
+{{ skills|length }} skills found
+</p>
+
+
+<!-- Skill Cards -->
+
+<div class="row">
+
+{% for skill in skills %}
+
+<div class="col-md-4 mb-4">
+
+<div class="skill-card">
+
+<!-- Rating -->
+
+<div class="rating">
+⭐ {{ skill.rating }}
+</div>
+
+<!-- Image -->
+
+<img src="{{ skill.image.url }}" class="skill-image">
+
+<!-- Category -->
+
+<span class="category-pill">
+{{ skill.category }}
+</span>
+
+<!-- Title -->
+
+<h5 class="skill-title">
+{{ skill.title }}
+</h5>
+
+<!-- Instructor -->
+
+<p class="instructor">
+by {{ skill.provider.username }}
+</p>
+
+<hr>
+
+<!-- Bottom Row -->
+
+<div class="skill-bottom">
+
+<div class="price">
+₹{{ skill.price }} <span>/session</span>
+</div>
+
+<a href="{% url 'book_skill' skill.id %}" class="view-btn">
+View Profile
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<style>
+
+/* Search Bar */
+
+.search-wrapper{
+display:flex;
+align-items:center;
+background:white;
+border:1px solid #ddd;
+border-radius:12px;
+padding:10px 15px;
+gap:10px;
+}
+
+.search-wrapper input{
+border:none;
+outline:none;
+flex:1;
+}
+
+.filter-btn{
+border:1px solid #ddd;
+background:white;
+padding:8px 15px;
+border-radius:10px;
+}
+
+
+/* Skill Card */
+
+.skill-card{
+background:white;
+border-radius:16px;
+padding:15px;
+box-shadow:0 3px 12px rgba(0,0,0,0.05);
+position:relative;
+transition:0.3s;
+}
+
+.skill-card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.skill-image{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.rating{
+position:absolute;
+top:15px;
+left:15px;
+background:white;
+padding:4px 10px;
+border-radius:20px;
+font-size:13px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.category-pill{
+background:#f3f4f6;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
+display:inline-block;
+margin-bottom:8px;
+}
+
+.skill-title{
+font-weight:600;
+}
+
+.instructor{
+color:#6b7280;
+font-size:14px;
+}
+
+.skill-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.price{
+font-weight:600;
+font-size:18px;
+}
+
+.price span{
+font-size:13px;
+color:#6b7280;
+}
+
+.view-btn{
+border:1px solid #ddd;
+padding:6px 15px;
+border-radius:10px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.view-btn:hover{
+background:#f3f4f6;
+}
+.toggle-row{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.toggle-label{
+font-size:14px;
+color:#374151;
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.toggle-switch{
+position:relative;
+display:inline-block;
+width:52px;
+height:28px;
+}
+
+.toggle-switch input{
+opacity:0;
+width:0;
+height:0;
+}
+
+.slider{
+position:absolute;
+cursor:pointer;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background-color:#d1d5db;
+transition:.3s;
+border-radius:30px;
+}
+
+.slider:before{
+position:absolute;
+content:"";
+height:20px;
+width:20px;
+left:4px;
+bottom:4px;
+background:white;
+transition:.3s;
+border-radius:50%;
+}
+
+.toggle-switch input:checked + .slider{
+background-color:#1F7A63;
+}
+
+.toggle-switch input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends "users/basic.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card shadow-sm register-card">
+
+        <div class="card-header text-center">
+          <h3 class="mb-0">
+            <i class="fas fa-user-plus mr-2"></i> Register
+          </h3>
+        </div>
+
+        <div class="card-body">
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+
+            <div class="mb-3">
+
+              <label for="{{ field.id_for_label }}" class="form-label">
+                {{ field.label }}
+                {% if field.field.required %}
+                <span class="text-danger">*</span>
+                {% endif %}
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-{% if field.name == 'username' %}user{% elif field.name == 'email' %}envelope{% elif field.name == 'password1' or field.name == 'password2' %}lock{% else %}info-circle{% endif %}"></i>
+                </span>
+
+                {{ field }}
+
+              </div>
+
+              {% if field.help_text %}
+              <small class="form-text text-muted">
+                {{ field.help_text|safe }}
+              </small>
+              {% endif %}
+
+              {% for error in field.errors %}
+              <div class="invalid-feedback d-block">
+                {{ error }}
+              </div>
+              {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn register-btn btn-block mt-3">
+              <i class="fas fa-user-plus mr-2"></i> Create Account
+            </button>
+
+          </form>
+
+        </div>
+
+        <div class="card-footer text-center">
+
+          <p class="mb-0">
+            Already have an account?
+            <a href="{% url 'login' %}" class="login-link">Log In</a>
+            </a>
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+
+<style>
+
+/* Card */
+
+.register-card{
+border-radius:14px;
+outline:1px solid black;
+overflow:hidden;
+}
+
+.card-header{
+background:#F59E0B;
+color:black;
+font-weight:600;
+}
+
+.card-body{
+padding:30px;
+}
+
+
+/* Inputs */
+
+.input-group-text{
+background:#f8f9fa;
+border-right:none;
+}
+
+.form-control{
+width:100%;
+border-left:none;
+}
+
+.form-control:focus{
+box-shadow:none;
+border-color:#80bdff;
+}
+
+
+/* Button */
+
+.register-btn{
+background:#F59E0B;
+border:none;
+font-weight:600;
+padding:10px;
+}
+
+.register-btn:hover{
+background:#e58d05;
+}
+
+
+/* Login Link */
+
+.login-link{
+color:#F59E0B;
+font-weight:500;
+}
+
+.login-link:hover{
+text-decoration:underline;
+}
+
+
+/* Error message */
+
+.invalid-feedback{
+display:block;
+}
+
+</style>
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  const inputs = document.querySelectorAll('input');
+
+  inputs.forEach(input => {
+
+    input.classList.add('form-control');
+
+    if(input.type === "password"){
+
+      const wrapper = input.parentElement;
+
+      const toggle = document.createElement("button");
+
+      toggle.type = "button";
+      toggle.className = "btn btn-outline-secondary";
+
+      toggle.innerHTML = '<i class="fas fa-eye"></i>';
+
+      toggle.onclick = function(){
+
+        if(input.type === "password"){
+          input.type = "text";
+          toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+        }
+        else{
+          input.type = "password";
+          toggle.innerHTML = '<i class="fas fa-eye"></i>';
+        }
+
+      };
+
+      wrapper.appendChild(toggle);
+
+    }
+
+  });
+
+});
+
+</script>
+
+{% endblock %}
